@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 public class Guy{
     private int health;
     private int money;
@@ -11,6 +13,14 @@ public class Guy{
         name = n;
         happy = hap;
         hunger = hun;
+    }
+
+    public static String guyName(){
+        System.out.println("whats the name of your guy?");
+        Scanner input = new Scanner(System.in);
+        String guyName = input.nextLine();
+        
+        return guyName;
     }
 
     public void getStats(){
