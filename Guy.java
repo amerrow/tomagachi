@@ -23,12 +23,8 @@ public class Guy{
         return guyName;
     }
 
-    public void getStats(){
-        System.out.println("name: " + name);
-        System.out.println("health: " + health);
-        System.out.println("money: " + money);
-        System.out.println("happiness: " + happy);
-        System.out.println("hunger: " + hunger);
+    public String getStats(){
+        return"name: " + name + "\nhealth: " + health + "\nmoney: " + money + "\nhappiness: " + happy + "\nhunger: " + hunger;
     }
 
     public int getMoney(){
@@ -39,16 +35,21 @@ public class Guy{
         this.money = money;
     }
 
-    public void eat(String typeFood){
-        if (typeFood.equals("pizza")){
+    public void eat(int typeFood){
+        if (typeFood == 1){
+            System.out.println("you ate pizza. you gained\n+20 happiness\n-30 hunger\n-15 money");
             happy += 20;
             hunger -= 40;
             money -= 15;
         }
-        if (typeFood.equals("taco")){
+        if (typeFood == 2){
+            System.out.println("you ate tacos. you gained\n+15 happiness\n-20 hunger\n-10 money");
             happy += 15;
             hunger -= 30;
             money -= 10;
+        } else {
+            System.out.println("choose a valid number");
+            APP.menu();
         }
     }
 
