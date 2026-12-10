@@ -1,14 +1,18 @@
 import java.util.Scanner;
 public class Blackjack{
-    private final Guy player;
+     private final Guy player;
+     private int bet;
+     public Blackjack(Guy player){
+          this.player = player;
+     }
 
-    public Blackjack(Guy player){
-        this.player = player;
-    }
+     public int getMoney(){
+          return player.getMoney();
+     }
 
-    public int getMoney(){
-        return player.getMoney();
-    }
+     public int getBet(){
+          return bet;
+     }
 
     public static int cards(){
         int ran = (int)(Math.random()*13);
@@ -55,7 +59,6 @@ public class Blackjack{
      private int play7 = 0;
      private int total = play1 + play2;
      private int loops = 0;
-     private int bet = 0;
 
 
      public void deal(){
@@ -212,7 +215,8 @@ public class Blackjack{
           bet = 0;
           //System.out.println("how much to bet?\ntotal money: " + money);
           Scanner input = new Scanner(System.in);
-          //bet = input.nextInt();
+          System.out.println("what do you want to bet?\nmoney: " + player.getMoney());
+          bet = input.nextInt();
           deal();
           hit();
           if (check() == true){
