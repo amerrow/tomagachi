@@ -6,6 +6,10 @@ public class Guy{
     private String name;
     private int happy;
     private int hunger;
+    private boolean isPoor;
+    private boolean hasLuckyCharm;
+    private boolean hasGymMembership;
+    private boolean hasLotteryBoost;
 
     public Guy(int h, int m, String n, int hap, int hun){
         health = h;
@@ -23,12 +27,13 @@ public class Guy{
         hunger = 20;
     }
 
-    public Guy(String n){
+    public Guy(String n, boolean poor){
         health = 70;
         money = 5;
         name = n;
         happy = 20;
         hunger = 60;
+        isPoor = poor;
     }
 
     public static String guyName(){
@@ -55,11 +60,11 @@ public class Guy{
         if (typeFood == 1){
             System.out.println("you ate pizza. you gained\n+20 happiness\n-30 hunger");
             happy += 20;
-            hunger -= 40;
+            hunger -= 30;
         } else if (typeFood == 2){
             System.out.println("you ate tacos. you gained\n+15 happiness\n-20 hunger");
             happy += 15;
-            hunger -= 30;
+            hunger -= 20;
         } else {
             System.out.println("choose a valid number");
             APP.menu();
@@ -71,5 +76,9 @@ public class Guy{
         blackjack.gamin();
 
         return money;
+    }
+
+    public void openTicket(){
+        int ticket = (int)(Math.random()*(100-1+1)+1);
     }
 }

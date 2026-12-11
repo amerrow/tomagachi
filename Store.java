@@ -17,7 +17,7 @@ public class Store {
     }
 
     public void storeMenu(){
-        System.out.println("what do you want to buy\n1 = food\n2 = upgrades\n3 = lottery ticket ($20)\n4 = go back to menu");
+        System.out.println("what do you want to buy\n1 = food\n2 = upgrades\n3 = lottery ticket ($20)\n4 = leave");
         int storeChoice = input.nextInt();
 
         if (storeChoice == 1){
@@ -61,4 +61,6 @@ public class Store {
             APP.menu();
         }
     }
+
+    
 }

@@ -3,7 +3,7 @@ public class APP {
     private static Guy player;
     public static Scanner input = new Scanner(System.in);
     public static void main(String[] args) throws Exception {
-        player = new Guy(100, 100, Guy.guyName(), 50, 0);
+        pickGuy();
         menu();
     }
     
@@ -17,11 +17,24 @@ public class APP {
             System.out.println(player.getStats());
             menu();
         } else if (choice == 3){
-            
+            new Store(player).storeMenu();
             menu();
         }else {
             System.out.println("choose a valid number");
             menu();
+        }
+    }
+
+    public static void pickGuy(){
+        System.out.println("pick your class\n1 = normal\n2 = rich (easy)\n3 = poor (hard)");
+        int guyChoice = input.nextInt();
+
+        if (guyChoice == 1){
+            player = new Guy(100, 100, Guy.guyName(), 50, 40);
+        } else if (guyChoice == 2){
+            player = new Guy(Guy.guyName());
+        } else if (guyChoice == 3){
+            player = new Guy(Guy.guyName(), true);
         }
     }
 }
