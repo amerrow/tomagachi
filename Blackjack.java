@@ -6,12 +6,16 @@ public class Blackjack{
           this.player = player;
      }
 
-     public int getMoney(){
-          return player.getMoney();
-     }
-
-     public int getBet(){
-          return bet;
+     public void makeBet(){
+          System.out.println("what do you want to bet?\nmoney: " + player.getMoney());
+          Scanner input = new Scanner(System.in);
+          bet = input.nextInt();
+          if (bet <= player.getMoney()){
+               return;
+          } else {
+               System.out.println("enter valid bet");
+               makeBet();
+          }
      }
 
     public static int cards(){
@@ -215,8 +219,7 @@ public class Blackjack{
           bet = 0;
           //System.out.println("how much to bet?\ntotal money: " + money);
           Scanner input = new Scanner(System.in);
-          System.out.println("what do you want to bet?\nmoney: " + player.getMoney());
-          bet = input.nextInt();
+          makeBet();
           deal();
           hit();
           if (check() == true){
