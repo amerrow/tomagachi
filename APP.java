@@ -8,7 +8,7 @@ public class APP {
     }
     
     public static void menu(){
-        System.out.println("what you want to do\n1 = gamble\n2 = get stats\n3 = go to store");
+        System.out.println("what you want to do\n1 = gamble\n2 = get stats\n3 = go to store\n4 = actions");
         int choice = input.nextInt();
         if (choice == 1){
             player.gamble();
@@ -17,9 +17,7 @@ public class APP {
             System.out.println(player.getStats());
             menu();
         } else if (choice == 3){
-            System.out.println("what do you want to eat?\n1 = pizza\n2 = taco");
-            int food = input.nextInt();
-            player.eat(food);
+            
             menu();
         }else {
             System.out.println("choose a valid number");

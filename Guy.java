@@ -15,6 +15,22 @@ public class Guy{
         hunger = hun;
     }
 
+    public Guy(String n){
+        health = 100;
+        money = 10000;
+        name = n;
+        happy = 80;
+        hunger = 20;
+    }
+
+    public Guy(String n){
+        health = 70;
+        money = 5;
+        name = n;
+        happy = 20;
+        hunger = 60;
+    }
+
     public static String guyName(){
         System.out.println("whats the name of your guy?");
         Scanner input = new Scanner(System.in);
@@ -40,8 +56,7 @@ public class Guy{
             System.out.println("you ate pizza. you gained\n+20 happiness\n-30 hunger");
             happy += 20;
             hunger -= 40;
-        }
-        if (typeFood == 2){
+        } else if (typeFood == 2){
             System.out.println("you ate tacos. you gained\n+15 happiness\n-20 hunger");
             happy += 15;
             hunger -= 30;
