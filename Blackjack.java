@@ -217,8 +217,6 @@ public class Blackjack{
           total = play1 + play2;
           botTotal = bot1 + bot2;
           bet = 0;
-          //System.out.println("how much to bet?\ntotal money: " + money);
-          Scanner input = new Scanner(System.in);
           makeBet();
           deal();
           hit();
@@ -239,17 +237,7 @@ public class Blackjack{
                     }
                }
           }
-          System.out.println("play again?\n1 = yes\n2 = no");
-          int again = input.nextInt();
-        
-          if (again == 1){
-              gamin();
-          } else if (again == 2){
-             return;
-          } else {
-               System.out.println("enter a valid number");
-               gaminTime();
-          }
+          gaminTime();
     }
 
     public void gaminTime(){
@@ -260,7 +248,7 @@ public class Blackjack{
           if (again == 1){
                gamin();
           } else if (again == 2){
-               return;
+               APP.menu();
           } else {
                System.out.println("enter a valid number");
                gaminTime();

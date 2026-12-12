@@ -10,6 +10,10 @@ public class Guy{
     private boolean hasLuckyCharm;
     private boolean hasGymMembership;
     private boolean hasLotteryBoost;
+    private boolean hasDepression;
+    private int amtTaco;
+    private int amtTicket;
+    private int amtPizza;
 
     public Guy(int h, int m, String n, int hap, int hun){
         health = h;
@@ -48,6 +52,11 @@ public class Guy{
         return"name: " + name + "\nhealth: " + health + "\nmoney: " + money + "\nhappiness: " + happy + "\nhunger: " + hunger;
     }
 
+    public String getInventory(){
+        return"  items\ntacos: " + amtTaco + "\npizza: " + amtPizza + "\ntickets: " + amtTicket + 
+        "\n\n  upgrades\nlucky charm: " + hasLuckyCharm + "\nhealth insurance: " + hasGymMembership + "\nlottery boost: " + hasLotteryBoost;
+    }
+
     public int getMoney(){
         return money;
     }
@@ -80,5 +89,81 @@ public class Guy{
 
     public void openTicket(){
         int ticket = (int)(Math.random()*(100-1+1)+1);
+        if (ticket > 40){
+            System.out.println("you won nothing");
+        } else if (ticket > 5){
+            System.out.println("you won the small prize\n+$40");
+            money += 40;
+        } else if (ticket > 1){
+            System.out.println("you won the big prize\n+$100");
+            money += 100;
+        } else {
+            System.out.println("you won the JACKPOT\n+$5000");
+            money += 5000;
+        }
+    }
+
+    public boolean checkGameOver(){
+        if (money <= 0){
+            return true;
+        }
+        if (hunger >= 100){
+            return true;
+        }
+        if (happy <= 0){
+            return true;
+        }
+        if (health <= 0){
+            return true;
+        }
+        return false;
+    }
+
+    public int getAmtTaco(){
+        return amtTaco;
+    }
+
+    public void setAmtTaco(int amtTaco){
+        this.amtTaco = amtTaco;
+    }
+
+    public int getAmtTicket(){
+        return amtTicket;
+    }
+
+    public void setAmtTicket(int amtTicket){
+        this.amtTicket = amtTicket;
+    }
+
+    public int getAmtPizza(){
+        return amtPizza;
+    }
+
+    public void setAmtPizza(int amtPizza){
+        this.amtPizza = amtPizza;
+    }
+
+    public boolean getGymMembership(){
+        return hasGymMembership;
+    }
+
+    public boolean getLuckyCharm(){
+        return hasLuckyCharm;
+    }
+
+    public boolean getLotteryBoost(){
+        return hasLotteryBoost;
+    }
+
+    public int getHealth(){
+        return health;
+    }
+
+    public void setHealth(int health){
+        this.health = health;
+    }
+
+    public boolean getDepression(){
+        return hasDepression;
     }
 }
