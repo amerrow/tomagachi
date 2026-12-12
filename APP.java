@@ -2,11 +2,12 @@ import java.util.Scanner;
 public class APP {
     private static Guy player;
     public static Scanner input = new Scanner(System.in);
-    private int day = 1;
-    private int quota = (int) (day * 1.2 * 100);
+    private static int day = 1;
+    private static int quota = (int) (day * 1.2 * 100 + (int)(Math.random()*(100-1+1)+1));
 
     public static void main(String[] args) throws Exception {
         pickGuy();
+        System.out.println("today is day " + day + "\nthe daily quota is $ " + quota);
         menu();
     }
     
@@ -26,6 +27,11 @@ public class APP {
             new Actions(player).actions();
         } else if (choice == 5){
             System.out.println(player.getInventory());
+        } else if(choice == 6){
+            day += 1;
+            quota = (int) (day * 1.2 * 100 + (int)(Math.random()*(100-1+1)+1));
+            days();
+            menu();
         } else {
             System.out.println("choose a valid number");
             menu();
@@ -37,7 +43,7 @@ public class APP {
         int guyChoice = input.nextInt();
 
         if (guyChoice == 1){
-            player = new Guy(100, 100, Guy.guyName(), 50, 40);
+            player = new Guy(80, 100, Guy.guyName(), 50, 40);
         } else if (guyChoice == 2){
             player = new Guy(Guy.guyName());
         } else if (guyChoice == 3){
@@ -45,12 +51,17 @@ public class APP {
         }
     }
 
-    public void days(){
+    public static void days(){
         System.out.println("today is day " + day + "\nthe daily quota is $ " + quota);
         int fun = (int)(Math.random()*(100-1+1)+1);
 
         if (player.getDepression()){
             System.out.println("you have depression\n-30 happiness");
+            player.setHappy(player.getHappy() - 30);
+            if (player.checkGameOver()){
+                System.out.println("game over");
+                System.exit(0);
+            }
         }
 
         if (fun > 60 && fun <= 100){
@@ -58,19 +69,36 @@ public class APP {
         } else if (fun <= 60 && fun > 40){
             if (player.getGymMembership()){
                 System.out.println("you broke your foot\n-25 health");
-                player.setHealth(player.getHealth() - 25);
+                player.setHealth(player.getHealth() - 60);
+                if (player.checkGameOver()){
+                    System.out.println("game over");
+                    System.exit(0);
+                }
             } else {
                 System.out.println("your broke your foot\n-40 health\n-$50");
-                player.setHealth(player.getHealth() - 40);
+                player.setHealth(player.getHealth() - 70);
                 player.setMoney(player.getMoney() - 50);
-
+                if (player.checkGameOver()){
+                    System.out.println("game over");
+                    System.exit(0);
+                }
             }
         } else if (fun <= 40 && fun > 20){
             if (!player.getDepression()){
                 System.out.println("you got depression\n-30 happiness");
+                player.setHappy(player.getHappy() - 30);
+                if (player.checkGameOver()){
+                    System.out.println("game over");
+                    System.exit(0);
+                }
             }
         } else {
             System.out.println("you went to bed hungry\n+40 hunger");
+            player.setHunger(player.getHunger() + 40);
+            if (player.checkGameOver()){
+                System.out.println("game over");
+                System.exit(0);
+            }
         }
     }
 }

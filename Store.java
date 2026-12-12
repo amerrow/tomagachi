@@ -66,6 +66,7 @@ public class Store {
                 if (player.getDepression()){
                     if (buy(60)){
                         System.out.println("you went to therapy\nyou no longer have depression\n-$60");
+                        player.setDepression(false);
                         storeMenu();
                     }
                 } else {

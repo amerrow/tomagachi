@@ -74,7 +74,7 @@ public class Blackjack{
      public boolean check(){
           if (total > 21){
                System.out.println("you busted");
-               player.setMoney(player.getMoney() - bet/2);
+               player.setMoney(player.getMoney() - bet);
                return true;
           }
           return false;
@@ -220,22 +220,26 @@ public class Blackjack{
           makeBet();
           deal();
           hit();
-          if (check() == true){
-               gaminTime();
+          if (total > 21){
+               
           } else {
                System.out.println("dealer has " + bot1 + " and "+ bot2);
                System.out.println("dealer total: " + botTotal);
-               if (botTotal >= 21){
+               if (botTotal > 21){
                     gameCheck();
                } else{
                     botCheck();
-                    if (botTotal >= 21){
+                    if (botTotal > 21){
                          System.out.println("you win");
                          player.setMoney(player.getMoney() + bet);
                     }else {
                          gameCheck();
                     }
                }
+          }
+          if (player.checkGameOver()){
+               System.out.println("game over");
+               System.exit(0);
           }
           gaminTime();
     }

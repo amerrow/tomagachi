@@ -33,7 +33,7 @@ public class Guy{
 
     public Guy(String n, boolean poor){
         health = 70;
-        money = 5;
+        money = 20;
         name = n;
         happy = 20;
         hunger = 60;
@@ -165,5 +165,25 @@ public class Guy{
 
     public boolean getDepression(){
         return hasDepression;
+    }
+
+    public void setDepression(boolean hasDepression){
+        this.hasDepression = hasDepression;
+    }
+
+    public int getHappy(){
+        return happy;
+    }
+
+    public void setHappy(int happy){
+        this.happy = happy;
+    }
+
+    public int getHunger(){
+        return hunger;
+    }
+
+    public void setHunger(int hunger){
+        this.hunger = health;
     }
 }
