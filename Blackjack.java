@@ -18,8 +18,13 @@ public class Blackjack{
           }
      }
 
-    public static int cards(){
-        int ran = (int)(Math.random()*13);
+    public int cards(){
+        int ran;
+        if (player.getLuckyCharm()){
+          ran = (int)(Math.random()*(12-5+1)+5);
+        } else {
+          ran = (int)(Math.random()*13);
+        }
         int card = 0;
     
         if (ran == 0){

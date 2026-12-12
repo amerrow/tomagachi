@@ -92,12 +92,24 @@ public class Guy{
         if (ticket > 40){
             System.out.println("you won nothing");
         } else if (ticket > 5){
+            if (getLotteryBoost()){
+                System.out.println("you won the small prize\n+$60");
+                money += 60;
+            }
             System.out.println("you won the small prize\n+$40");
             money += 40;
         } else if (ticket > 1){
+            if (getLotteryBoost()){
+                System.out.println("you won the big prize\n+$200");
+                money += 200;
+            }
             System.out.println("you won the big prize\n+$100");
             money += 100;
         } else {
+            if (getLotteryBoost()){
+                System.out.println("you won the JACKPOT\n+$10000");
+                money += 10000;
+            }
             System.out.println("you won the JACKPOT\n+$5000");
             money += 5000;
         }
