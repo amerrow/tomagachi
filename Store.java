@@ -48,29 +48,42 @@ public class Store {
             int upgradeChoice = input.nextInt();
 
             if (upgradeChoice == 1){
-                if (buy(30)){
+                if (buy(30) && !player.getLuckyCharm()){
                     System.out.println("you bought a lucky charm\nyou have greater odds in gambling\n-$30");
+                    player.setLuckyCharm();
+                    storeMenu();
+                } else {
+                    System.out.println("you already have this upgrade");
                     storeMenu();
                 }
             } else if (upgradeChoice == 2){
-                if (buy(45)){
+                if (buy(45) && !player.getGymMembership()){
                     System.out.println("you bought health insurance\nyou pay less if you get hurt\n-$45");
+                    player.setGymMembership();
+                    storeMenu();
+                } else {
+                    System.out.println("you already have this upgrade");
                     storeMenu();
                 }
             } else if (upgradeChoice == 3){
-                if (buy(20)){
-                    System.out.println("you bought a lottery boost\nyou have a greater chance of winning the lottery\n-$20");
+                if (buy(20) && !player.getLotteryBoost()){
+                    System.out.println("you bought a lottery boost\nyou get more money from winning the lottery\n-$20");
+                    player.setLotteryBoost();
+                    storeMenu();
+                } else {
+                    System.out.println("you already have this upgrade");
                     storeMenu();
                 }
             } else if (upgradeChoice == 4){
                 if (player.getDepression()){
                     if (buy(60)){
                         System.out.println("you went to therapy\nyou no longer have depression\n-$60");
-                        player.setDepression(false);
+                        player.setDepression();
                         storeMenu();
                     }
                 } else {
                     System.out.println("you dont have depression");
+                    storeMenu();
                 }
             } else if (upgradeChoice == 5){
                 storeMenu();

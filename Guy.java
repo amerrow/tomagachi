@@ -67,12 +67,10 @@ public class Guy{
 
     public void eat(int typeFood){
         if (typeFood == 1){
-            System.out.println("you ate pizza. you gained\n+20 happiness\n-30 hunger");
-            happy += 20;
+            System.out.println("you ate pizza\n-30 hunger");
             hunger -= 30;
         } else if (typeFood == 2){
-            System.out.println("you ate tacos. you gained\n+15 happiness\n-20 hunger");
-            happy += 15;
+            System.out.println("you ate tacos\n-20 hunger");
             hunger -= 20;
         } else {
             System.out.println("choose a valid number");
@@ -163,12 +161,24 @@ public class Guy{
         return hasGymMembership;
     }
 
+    public void setGymMembership(){
+        this.hasGymMembership = !this.hasGymMembership;
+    }
+
     public boolean getLuckyCharm(){
         return hasLuckyCharm;
     }
 
+    public void setLuckyCharm(){
+        this.hasLuckyCharm = !this.hasLuckyCharm;
+    }
+
     public boolean getLotteryBoost(){
         return hasLotteryBoost;
+    }
+
+    public void setLotteryBoost(){
+        this.hasLotteryBoost = !this.hasLotteryBoost;
     }
 
     public int getHealth(){
@@ -183,8 +193,8 @@ public class Guy{
         return hasDepression;
     }
 
-    public void setDepression(boolean hasDepression){
-        this.hasDepression = hasDepression;
+    public void setDepression(){
+        this.hasDepression = !this.hasDepression;
     }
 
     public int getHappy(){

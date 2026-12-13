@@ -10,7 +10,7 @@ public class Blackjack{
           System.out.println("what do you want to bet?\nmoney: " + player.getMoney());
           Scanner input = new Scanner(System.in);
           bet = input.nextInt();
-          if (bet <= player.getMoney()){
+          if (0 < bet && bet <= player.getMoney()){
                return;
           } else {
                System.out.println("enter valid bet");
@@ -57,17 +57,17 @@ public class Blackjack{
 
         return card;
     }
-     private int bot1 = cards();
-     private int bot2 = cards();
-     private int play1 = cards();
-     private int play2 = cards();
-     private int play3 = 0;
-     private int play4 = 0;
-     private int play5 = 0;
-     private int play6 = 0;
-     private int play7 = 0;
-     private int total = play1 + play2;
-     private int loops = 0;
+     private int bot1;
+     private int bot2;
+     private int play1;
+     private int play2;
+     private int play3;
+     private int play4;
+     private int play5;
+     private int play6;
+     private int play7;
+     private int total;
+     private int loops;
 
 
      public void deal(){
@@ -149,11 +149,11 @@ public class Blackjack{
         return false;
      }
 
-     private int bot3 = 0;
-     private int bot4 = 0;
-     private int bot5 = 0;
-     private int botTotal = bot1 + bot2;
-     private int botLoop = 0;
+     private int bot3;
+     private int bot4;
+     private int bot5;
+     private int botTotal;
+     private int botLoop;
 
      public boolean smallCheck(){
           while (botTotal >= total){
@@ -196,11 +196,13 @@ public class Blackjack{
 
      public void gameCheck(){
           if (total > botTotal){
-               System.out.println("you win");
+               System.out.println("you win\n+$" + bet + "\n+10 happiness");
                player.setMoney(player.getMoney() + bet);
+               player.setHappy(player.getHappy() + 10);
           } else{
-               System.out.println("you lose");
+               System.out.println("you lose\n-$" + bet + "\n-10 happiness");
                player.setMoney(player.getMoney() - bet);
+               player.setHappy(player.getHappy() - 10);
           }
      }
      
@@ -235,8 +237,9 @@ public class Blackjack{
                } else{
                     botCheck();
                     if (botTotal > 21){
-                         System.out.println("you win");
+                         System.out.println("you win\n+$" + bet + "\n+10 happiness");
                          player.setMoney(player.getMoney() + bet);
+                         player.setHappy(player.getHappy() + 10);
                     }else {
                          gameCheck();
                     }
