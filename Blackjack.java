@@ -78,8 +78,9 @@ public class Blackjack{
 
      public boolean check(){
           if (total > 21){
-               System.out.println("you busted");
+               System.out.println("you busted\n-$" + bet + "\n-10 happiness");
                player.setMoney(player.getMoney() - bet);
+               player.setHappy(player.getHappy() - 10);
                return true;
           }
           return false;

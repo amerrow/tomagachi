@@ -67,11 +67,13 @@ public class Guy{
 
     public void eat(int typeFood){
         if (typeFood == 1){
-            System.out.println("you ate pizza\n-30 hunger");
+            System.out.println("you ate pizza\n-30 hunger\n+20 health");
             hunger -= 30;
+            health += 20;
         } else if (typeFood == 2){
-            System.out.println("you ate tacos\n-20 hunger");
+            System.out.println("you ate tacos\n-20 hunger\n+20 health");
             hunger -= 20;
+            health += 20;
         } else {
             System.out.println("choose a valid number");
             APP.menu();
@@ -210,6 +212,6 @@ public class Guy{
     }
 
     public void setHunger(int hunger){
-        this.hunger = health;
+        this.hunger = hunger;
     }
 }

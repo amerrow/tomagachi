@@ -73,7 +73,10 @@ public class APP {
 
         player.setHealth(player.getHealth() - 10);
         player.setHunger(player.getHunger() + 20);
-
+        if (player.checkGameOver()){
+            System.out.println("game over");
+            System.exit(0);
+        }
 
         if (fun > 60 && fun <= 100){
             
