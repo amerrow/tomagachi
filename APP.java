@@ -3,7 +3,7 @@ public class APP {
     private static Guy player;
     public static Scanner input = new Scanner(System.in);
     private static int day = 1;
-    private static int quota = (int) (day * 1.2 * 100 + (int)(Math.random()*(100-1+1)+1));
+    private static int quota = (int) (day * 1.2 * 100 + (int)(Math.random()*(40-1+1)+1));
 
     public static void main(String[] args) throws Exception {
         pickGuy();
@@ -25,9 +25,16 @@ public class APP {
             menu();
         }else if (choice == 4){
             new Actions(player).actions();
+            menu();
         } else if (choice == 5){
             System.out.println(player.getInventory());
+            menu();
         } else if(choice == 6){
+            player.setMoney(player.getMoney() - quota);
+            if (player.checkGameOver()){
+                System.out.println("game over");
+                System.exit(0);
+            }
             day += 1;
             quota = (int) (day * 1.2 * 100 + (int)(Math.random()*(100-1+1)+1));
             days();

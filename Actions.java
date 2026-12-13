@@ -9,7 +9,7 @@ public class Actions {
     }
     
     public void actionEat(){
-        System.out.println("what do you want to eat?\n1 = pizza\n2 = taco\n3 = leave");
+        System.out.println("what do you want to eat?\n1 = tacos\n2 = pizza\n3 = leave");
         int food = input.nextInt();
         
         if (food == 1){

@@ -117,15 +117,19 @@ public class Guy{
 
     public boolean checkGameOver(){
         if (money <= 0){
+            System.out.println("money went to 0");
             return true;
         }
         if (hunger >= 100){
+            System.out.println("hunger went to 100");
             return true;
         }
         if (happy <= 0){
+            System.out.println("happy went to 0");
             return true;
         }
         if (health <= 0){
+            System.out.println("health went to 0");
             return true;
         }
         return false;
